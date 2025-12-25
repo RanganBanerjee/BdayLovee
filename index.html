@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #FFE5D9, #E8C5E5, #FFD6E8);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* PASSWORD SCREEN */
+.password-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.8s ease;
+}
+
+.password-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.password-screen h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #8B4789;
+    margin-bottom: 15px;
+}
+
+.password-screen p {
+    font-size: 1.2rem;
+    color: #A569A0;
+    margin-bottom: 30px;
+}
+
+.password-input {
+    max-width: 280px;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    border-radius: 40px;
+    border: 2px solid #E8C5E5;
+    outline: none;
+    text-align: center;
+}
+
+.password-input.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.unlock-btn {
+    margin-top: 20px;
+    padding: 14px 45px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #FF9A9E, #FAD0C4);
+    border: none;
+    border-radius: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+.error-msg {
+    margin-top: 15px;
+    color: #D97398;
+    opacity: 0;
+}
+
+.error-msg.show { opacity: 1; }
+
+/* HEARTS */
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    to { transform: translateY(-100px); opacity: 0; }
+}
+
+/* MAIN CONTENT */
+.main-content {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 2;
+}
+
+.main-content.show { display: flex; }
+
+/* CARD */
+.card-container { perspective: 1200px; }
+
+.birthday-card {
+    width: 300px;
+    height: 420px;
+    transform-style: preserve-3d;
+    transition: transform 1.2s ease;
+}
+
+.birthday-card.opened { transform: rotateY(-180deg); }
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.card-front {
+    background: linear-gradient(135deg, #FFDEE9, #B5DEFF);
+    flex-direction: column;
+}
+
+.card-back {
+    background: #fff;
+    transform: rotateY(180deg);
+}
+
+.card-front h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.1rem;
+    color: #8B4789;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.open-btn {
+    padding: 14px 40px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #FF9A9E, #FAD0C4);
+    color: white;
+    cursor: pointer;
+}
+
+/* PHOTO */
+.card-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* LETTER */
+.letter-container {
+    max-width: 600px;
+    margin-top: 30px;
+    padding: 40px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.letter-container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-text {
+    font-size: 1.45rem;
+    line-height: 1.9;
+    color: #4A3A33;
+}
+
+.line {
+    opacity: 0;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.line.show {
+    animation: fadeIn 0.6s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-15px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .birthday-card { width: 260px; height: 380px; }
+    .letter-container { padding: 25px; }
+    .letter-text { font-size: 1.25rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-container" id="heartsContainer"></div>
+
+<!-- PASSWORD -->
+<div class="password-screen" id="passwordScreen">
+    <h1>This little corner of the internet is only for you 💖</h1>
+    <p>Enter the secret word I gave you 💌</p>
+    <input type="password" id="passwordInput" class="password-input" placeholder="Secret word...">
+    <button class="unlock-btn" onclick="checkPassword()">Unlock 💞</button>
+    <div class="error-msg" id="errorMsg">Hmm… that’s not it 😌 Try again</div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+    <div class="card-container">
+        <div class="birthday-card" id="birthdayCard">
+            <div class="card-front">
+                <h2>Happy Birthday, My Love 🎂💖</h2>
+                <button class="open-btn" onclick="openCard()">Tap to Open Your Gift 💌</button>
+            </div>
+            <div class="card-back">
+                <img src="photo.jpg" class="card-photo" alt="Us 💖">
+            </div>
+        </div>
+    </div>
+
+    <div class="letter-container" id="letterContainer">
+        <div class="letter-text" id="letterText"></div>
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="voiceMessage" src="voice.mp3"></audio>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<script>
+const correctPassword = "trian";
+let opened = false;
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput");
+    const error = document.getElementById("errorMsg");
+
+    if (input.value.toLowerCase() === correctPassword) {
+        document.getElementById("passwordScreen").classList.add("fade-out");
+        setTimeout(() => {
+            document.getElementById("passwordScreen").style.display = "none";
+            document.getElementById("mainContent").classList.add("show");
+            startHearts();
+        }, 800);
+    } else {
+        input.classList.add("shake");
+        error.classList.add("show");
+        setTimeout(() => input.classList.remove("shake"), 500);
+    }
+}
+
+function startHearts() {
+    const container = document.getElementById("heartsContainer");
+    const hearts = ["💖","💕","💞","💓","💝"];
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "floating-heart";
+        h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+        h.style.left = Math.random()*100+"%";
+        container.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }, 800);
+}
+
+function openCard() {
+    if(opened) return;
+    opened = true;
+
+    const voice = document.getElementById("voiceMessage");
+    const music = document.getElementById("bgMusic");
+
+    document.getElementById("birthdayCard").classList.add("opened");
+
+    /* Start music VERY LOW */
+    music.volume = 0.08;
+    music.play();
+
+    /* Play voice */
+    voice.play();
+
+    /* When voice ends → slowly raise music */
+    voice.onended = () => {
+        fadeMusic(music, 0.08, 0.35, 3000);
+    };
+
+    setTimeout(() => {
+        document.getElementById("letterContainer").classList.add("show");
+        writeLetter();
+    }, 1200);
+}
+
+/* Smooth music fade */
+function fadeMusic(audio, from, to, duration) {
+    const steps = 30;
+    const stepTime = duration / steps;
+    let currentStep = 0;
+
+    const interval = setInterval(() => {
+        currentStep++;
+        audio.volume = from + (to - from) * (currentStep / steps);
+        if (currentStep >= steps) clearInterval(interval);
+    }, stepTime);
+}
+
+function writeLetter() {
+    const lines = [
+        "Happy Birthday Trishika 🎂💖",
+        "",
+        "Trishika Banerjee,",
+        "",
+        "My love.",
+        "My everything.",
+        "",
+        "Many many many happy returns of the day, sona 💕",
+        "",
+        "I love you forever and ever and ever and ever,",
+        "sona pakhi 🤍",
+        "",
+        "From,",
+        "Your Rangan 💌"
+    ];
+
+    const box = document.getElementById("letterText");
+    lines.forEach((text,i)=>{
+        setTimeout(()=>{
+            const span=document.createElement("span");
+            span.className="line";
+            span.textContent=text;
+            box.appendChild(span);
+            setTimeout(()=>span.classList.add("show"),50);
+        }, i*800);
+    });
+}
+</script>
+
+</body>
+</html>
